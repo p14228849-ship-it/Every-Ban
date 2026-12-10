@@ -1,0 +1,79 @@
+name: EveryBan
+version: '2.0'
+main: ru.everyban.EveryBanPlugin
+api-version: '1.21'
+authors: [Goose_0001]
+description: Красивые баны, кики и мьюты с hex-градиентами (Purpur/Paper 1.21.11).
+folia-supported: false
+
+commands:
+  ban:
+    description: Забанить игрока
+    usage: /ban <ник> [срок] <причина>
+    aliases: [tempban]
+  mute:
+    description: Заглушить игрока
+    usage: /mute <ник> [срок] <причина>
+    aliases: [tempmute]
+  kick:
+    description: Кикнуть игрока
+    usage: /kick <ник> <причина>
+  unban:
+    description: Снять бан
+    usage: /unban <ник> [причина]
+    aliases: [pardon]
+  unmute:
+    description: Снять мут
+    usage: /unmute <ник> [причина]
+  history:
+    description: История наказаний игрока
+    usage: /history <ник>
+    aliases: [phistory]
+  everyban:
+    description: Управление EveryBan
+    usage: /everyban <reload|history>
+    aliases: [eb, px]
+
+permissions:
+  everyban.admin:
+    description: Полный доступ к EveryBan
+    default: op
+    children:
+      everyban.ban: true
+      everyban.mute: true
+      everyban.kick: true
+      everyban.unban: true
+      everyban.unmute: true
+      everyban.history: true
+      everyban.reload: true
+      everyban.config: true
+  everyban.ban:
+    description: Команда /ban
+    default: op
+  everyban.mute:
+    description: Команда /mute
+    default: op
+  everyban.kick:
+    description: Команда /kick
+    default: op
+  everyban.unban:
+    description: Команда /unban
+    default: op
+  everyban.unmute:
+    description: Команда /unmute
+    default: op
+  everyban.history:
+    description: Просмотр истории наказаний
+    default: op
+  everyban.reload:
+    description: Перезагрузка конфига
+    default: op
+  everyban.config:
+    description: Переключение настроек командой /everyban config
+    default: op
+  everyban.exempt:
+    description: Игрока нельзя забанить или заглушить через EveryBan
+    default: false
+  everyban.mute.bypass:
+    description: Игрок может писать в чат даже под мьютом
+    default: false
